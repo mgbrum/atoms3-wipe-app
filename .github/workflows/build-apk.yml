@@ -33,6 +33,7 @@ jobs:
           mv pubspec.yaml.bak pubspec.yaml
           mv main.dart.bak lib/main.dart
           sed -i 's/<application/<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" \/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="atoms3_wipe_app"/android:label="Master_Key"/' android/app/src/main/AndroidManifest.xml
 
       - name: Instalar pacotes e compilar APK Release
         run: |
@@ -42,5 +43,5 @@ jobs:
       - name: Disponibilizar APK para download
         uses: actions/upload-artifact@v4
         with:
-          name: AtomS3-WipeConsole-APK
+          name: Master_Key-APK
           path: build/app/outputs/flutter-apk/app-release.apk
