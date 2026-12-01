@@ -317,7 +317,7 @@ class _ConsoleHomePageState extends State<ConsoleHomePage> {
     } catch (e) {
       setState(() {
         statusGit = StatusGitLog.falha;
-        mensagemGit = "Sem internet ao enviar log ao Git";
+        mensagemGit = "Erro rede: $e";
       });
     }
   }
