@@ -28,8 +28,10 @@ jobs:
       - name: Gerar estrutura Android nativa
         run: |
           cp pubspec.yaml pubspec.yaml.bak
+          cp lib/main.dart main.dart.bak
           flutter create --platforms=android --org br.com.mgbrum --project-name atoms3_wipe_app --overwrite .
           mv pubspec.yaml.bak pubspec.yaml
+          mv main.dart.bak lib/main.dart
           sed -i 's/<application/<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" \/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
 
       - name: Instalar pacotes e compilar APK Release
