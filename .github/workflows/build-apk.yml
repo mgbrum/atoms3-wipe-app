@@ -28,7 +28,7 @@ jobs:
       - name: Gerar estrutura Android nativa
         run: |
           cp pubspec.yaml pubspec.yaml.bak
-          flutter create --platforms=android --org br.com.mgbrum --overwrite .
+          flutter create --platforms=android --org br.com.mgbrum --project-name atoms3_wipe_app --overwrite .
           mv pubspec.yaml.bak pubspec.yaml
           sed -i 's/<application/<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" \/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
 
