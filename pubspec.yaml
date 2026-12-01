@@ -1,4 +1,4 @@
-﻿name: atoms3_wipe_app
+name: atoms3_wipe_app
 description: Aplicativo Android para sanitizacao de switches Datacom via AtomS3 BLE.
 publish_to: 'none'
 version: 1.0.0+1
