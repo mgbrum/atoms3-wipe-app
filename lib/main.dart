@@ -347,13 +347,21 @@ class _ConsoleHomePageState extends State<ConsoleHomePage> {
     setState(() => isScanning = true);
     _adicionarLog("\nBuscando dispositivo Master_Key / AtomS3...\n", comHora: true);
 
-    await FlutterBluePlus.startScan(timeout: const Duration(seconds: 8));
+    await FlutterBluePlus.startScan(
+      withServices: [Guid(serviceUuid)],
+      timeout: const Duration(seconds: 8),
+    );
 
     scanSub?.cancel();
     scanSub = FlutterBluePlus.scanResults.listen((results) async {
       for (final r in results) {
-        final nome = r.device.platformName;
-        if (nome.contains("Master_Key") || nome.contains("AtomS3")) {
+        final nome = r.advertisementData.advName.isNotEmpty
+            ? r.advertisementData.advName
+            : r.device.platformName;
+        final temServico = r.advertisementData.serviceUuids
+            .any((u) => u.toString().toLowerCase() == serviceUuid);
+
+        if (temServico || nome.contains("Master_Key") || nome.contains("AtomS3")) {
           await FlutterBluePlus.stopScan();
           if (mounted) setState(() => isScanning = false);
           await _conectarDispositivo(r.device);
