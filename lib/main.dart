@@ -126,7 +126,7 @@ class _ConsoleHomePageState extends State<ConsoleHomePage> {
 
   Future<void> _conectarDispositivo(BluetoothDevice device) async {
     try {
-      setState(() statusTexto = "Conectando a ${device.platformName}...");
+      setState(() { statusTexto = "Conectando a ${device.platformName}..."; });
       await device.connect(autoConnect: false);
       connectedDevice = device;
 
